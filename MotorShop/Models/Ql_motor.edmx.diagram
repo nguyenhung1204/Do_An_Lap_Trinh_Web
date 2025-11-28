@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="431ae900e6fc4f449a04a9d2cf058a72" Name="Diagram1" ZoomLevel="65">
+        <EntityTypeShape EntityType="QL_MotorShopModel.ChiTietDonHang" Width="1.5" PointX="5.25" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.DanhGia" Width="1.5" PointX="8.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.DanhMuc" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.DonHang" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.HangXe" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.HinhAnhSanPham" Width="1.5" PointX="5.25" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.KhuyenMai" Width="1.5" PointX="0.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.NguoiDung" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.SanPham" Width="1.5" PointX="3" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.ThongSoKT" Width="1.5" PointX="5.25" PointY="3" IsExpanded="true" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__ChiTietDon__MaDH__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__ChiTietDon__MaSP__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__DanhGia__MaND__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__DanhGia__MaSP__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__SanPham__MaDM__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__DonHang__MaKM__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__DonHang__MaND__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__SanPham__MaHang__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__ThongSoKT__MaHan__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__HinhAnhSan__MaSP__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__SanPham__MaKM__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_MotorShopModel.FK__ThongSoKT__MaSP__440B1D61" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QL_MotorShopModel.ChatMessage" Width="1.5" PointX="3" PointY="12.25" />
+        <AssociationConnector Association="QL_MotorShopModel.FK_ChatMessage_NguoiDung" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

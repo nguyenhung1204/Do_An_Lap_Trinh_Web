@@ -1,0 +1,152 @@
+﻿@model IEnumerable<MotorShop.Models.SanPham>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section heroVideo{
+    <div class="w-100" style="margin-bottom:0;">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="@Url.Content("~/Content/Images/backgroundvid.mp4")" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
+    </div>
+}
+@section slider{
+    <section style="margin-top:0;margin-bottom:32px;" class="mb-5">
+        <div id="mainSlider" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="@Url.Content("~/Content/Images/HondaCBR1000RR.jpg")" class="d-block w-100" alt="Honda CBR1000RR">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Honda CBR1000RR</h5>
+                        <p>Mẫu xe thể thao hàng đầu</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="@Url.Content("~/Content/Images/Yamaha R1.jpg")" class="d-block w-100" alt="Yamaha R1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Yamaha R1</h5>
+                        <p>Hiệu suất vượt trội</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="@Url.Content("~/Content/Images/Ducati Panigale V4.jpg")" class="d-block w-100" alt="Ducati Panigale V4">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Ducati Panigale</h5>
+                        <p>Phong cách Ý đích thực</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+}
+@{
+    var featured = ViewBag.Featured as System.Collections.Generic.List<MotorShop.Models.SanPham>;
+}
+@if (featured != null && featured.Any())
+{
+    
+   <section class="container mb-5">
+       <h2 class="section-title mb-3">Sản phẩm nổi bật</h2>
+       <div class="row g-4">
+           @foreach (var item in featured)
+           {
+               var now = DateTime.Now;
+               var img = string.IsNullOrWhiteSpace(item.HinhAnh)
+              ? Url.Content("~/Content/Images/no-image.png")
+              : Url.Content("~/Content/Images/" + item.HinhAnh);
+
+               decimal giaGoc = item.Gia ?? 0;
+               decimal giaBan = giaGoc;
+               bool coKhuyenMai = false;
+               int? phanTramGiam = null;
+
+               if (item.MaKM != null && item.KhuyenMai != null
+                   && item.KhuyenMai.NgayBatDau <= now
+                   && now <= item.KhuyenMai.NgayKetThuc
+                   && item.KhuyenMai.PhanTramGiam.HasValue)
+               {
+                   coKhuyenMai = true;
+                   phanTramGiam = item.KhuyenMai.PhanTramGiam;
+                   giaBan = Math.Round(giaGoc * (100m - phanTramGiam.Value) / 100m, 0);
+               }
+
+               <div class="col-12 col-sm-6 col-lg-3">
+                   <div class="card h-100 product-card shadow-sm">
+                       <div class="ratio ratio-4x3">
+                           <img src="@img" alt="@item.TenSP" class="card-img-top object-fit-cover" />
+                       </div>
+
+                       <div class="card-body">
+                           <h6 class="card-title text-truncate" title="@item.TenSP">
+                               @item.TenSP
+                           </h6>
+
+                           @if (coKhuyenMai)
+                           {
+                               <div class="mb-1">
+                                   <span class="text-muted text-decoration-line-through small">
+                                       @string.Format("{0:N0} VND", giaGoc)
+                                   </span>
+                               </div>
+                               <div class="d-flex align-items-center justify-content-between">
+                                   <span class="price text-primary fw-bold">
+                                       @string.Format("{0:N0} VND", giaBan)
+                                   </span>
+                                   <span class="badge bg-danger">
+                                       -@phanTramGiam% KM
+                                   </span>
+                               </div>
+                           }
+                           else
+                           {
+                               <div class="d-flex align-items-center justify-content-between">
+                                   <span class="price text-primary fw-bold">
+                                       @string.Format("{0:N0} VND", giaGoc)
+                                   </span>
+                                   <span class="badge @(item.TrangThai == "Hết hàng" ? "bg-secondary" : "bg-success")">
+                                       @item.TrangThai
+                                   </span>
+                               </div>
+                           }
+                       </div>
+
+                       <div class="card-footer bg-transparent border-0 pt-0">
+                           <div class="d-grid gap-2">
+                               <a class="btn btn-outline-primary"
+                                  href="@Url.Action("ChiTiet","SanPham", new { id = item.MaSP })">
+                                   Xem chi tiết
+                               </a>
+
+                               <a class="btn btn-primary"
+                                  href="@Url.Action("Add","Cart", new { id = item.MaSP, returnUrl = Request.RawUrl })">
+                                   <i class="fa fa-cart-plus me-1"></i> Thêm vào giỏ
+                               </a>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           }
+       </div>
+   </section>
+}
+

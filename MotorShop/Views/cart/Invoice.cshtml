@@ -1,0 +1,83 @@
+﻿@model MotorShop.Models.InvoiceVM
+@{
+    ViewBag.Title = "Hóa đơn #" + Model.InvoiceNumber;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="invoice-wrapper">
+    <div class="invoice-header">
+        <h1>HÓA ĐƠN THANH TOÁN</h1>
+        <p class="invoice-shop-name">MotorShop</p>
+        <p class="invoice-number">Mã hóa đơn: @Model.InvoiceNumber</p>
+        <p class="invoice-date">
+            Ngày lập: @Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")
+        </p>
+    </div>
+
+    <div class="invoice-customer">
+        <h5>Thông tin khách hàng</h5>
+        <p><strong>Họ tên:</strong> @Model.CustomerName</p>
+        <p><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
+        <p><strong>Địa chỉ:</strong> @Model.CustomerAddress</p>
+        @if (!string.IsNullOrWhiteSpace(Model.OrderNotes))
+        {
+            <p><strong>Ghi chú:</strong> @Model.OrderNotes</p>
+        }
+        <p><strong>Hình thức thanh toán:</strong> @Model.PaymentMethod</p>
+    </div>
+
+    <div class="invoice-items">
+        <h5>Chi tiết đơn hàng</h5>
+        <table class="table table-bordered invoice-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sản phẩm</th>
+                    <th class="text-end">Đơn giá</th>
+                    <th class="text-center">Số lượng</th>
+                    <th class="text-end">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int stt = 1;
+                    foreach (var item in Model.Cart.Items)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@item.TenSP</td>
+                            <td class="text-end">@string.Format("{0:N0} VND", item.DonGia)</td>
+                            <td class="text-center">@item.SoLuong</td>
+                            <td class="text-end">@string.Format("{0:N0} VND", item.ThanhTien)</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="invoice-summary">
+        <div class="invoice-summary-row">
+            <span>Tạm tính:</span>
+            <span>@string.Format("{0:N0} VND", Model.Cart.TongTien)</span>
+        </div>
+        <div class="invoice-summary-row">
+            <span>Giảm giá:</span>
+            <span>0 VND</span>
+        </div>
+        <div class="invoice-summary-row invoice-summary-total">
+            <span>Tổng cộng:</span>
+            <span>@string.Format("{0:N0} VND", Model.Cart.TongTien)</span>
+        </div>
+    </div>
+
+    <div class="invoice-footer">
+        <p>Cảm ơn bạn đã mua hàng tại <strong>MotorShop</strong>!</p>
+        <button type="button" class="btn btn-primary invoice-print-btn" onclick="window.print()">
+            <i class="fas fa-print me-2"></i>In hóa đơn
+        </button>
+        <a href="@Url.Action("Index","Home")" class="btn btn-outline-secondary ms-2">
+            Về trang chủ
+        </a>
+    </div>
+</div>

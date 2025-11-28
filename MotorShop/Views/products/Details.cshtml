@@ -1,0 +1,46 @@
+﻿
+@model MotorShop.Models.ProductCardVM
+@{
+    ViewBag.Title = Model.TenSP;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row my-4">
+    <div class="col-md-6">
+        <img class="img-fluid rounded shadow"
+             src="@Url.Content("~/Content/Images/" + (string.IsNullOrEmpty(Model.HinhAnh) ? "no-image.png" : Model.HinhAnh))"
+             alt="@Model.TenSP" />
+    </div>
+    <div class="col-md-6">
+        <h2>@Model.TenSP</h2>
+        <p class="text-muted">@Model.TenHang | @Model.TenDM</p>
+
+        @if (Model.GiaBan != Model.GiaGoc)
+        {
+            <div class="text-muted text-decoration-line-through">@string.Format("{0:0,0} VND", Model.GiaGoc)</div>
+        }
+        <h3 class="text-primary">@string.Format("{0:0,0} VND", Model.GiaBan)</h3>
+
+        <a class="btn btn-primary btn-lg"
+           href="@Url.Action("Add","Cart", new { id = Model.MaSP, returnUrl = Request.RawUrl })">
+            <i class="fa fa-cart-plus me-1"></i> Thêm vào giỏ
+        </a>
+        
+           
+        <hr />
+        <h5>Thông số kỹ thuật</h5>
+        <ul class="list-unstyled">
+            @foreach (var t in (IEnumerable<dynamic>)ViewBag.ThongSo)
+            {
+                <li>- Dòng xe: @t.DongXe</li>
+                <li>- Dung tích: @t.DungTich</li>
+                <li>- Công suất: @t.CongSuat</li>
+                <li>- Mô-men xoắn: @t.MoMenXoan</li>
+                <li>- Hộp số: @t.HopSo</li>
+                <li>- Trọng lượng: @t.TrongLuong</li>
+                <li>- Bảo hành: @t.BaoHanh</li>
+                break;
+            }
+        </ul>
+    </div>
+</div>

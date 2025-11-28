@@ -1,0 +1,375 @@
+﻿/* ===============================
+   MotorShop - CSS giao diện chung
+   Ghi chú tiếng Việt cho dễ bảo trì
+   =============================== */
+
+/* Màu & font tổng quát */
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #1d3557;
+    --light-color: #f1faee;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+}
+
+/* Navbar & sticky */
+.sticky-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    transition: top .3s;
+}
+
+.hide-navbar {
+    top: -80px;
+}
+
+/* Hero video (nếu trang có Section heroVideo) */
+.hero-video {
+    width: 100%;
+    max-height: 1000px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Carousel giữ giống bản gốc */
+#mainSlider .carousel-inner {
+    height: 1000px;
+}
+
+#mainSlider .carousel-item img {
+    height: 1000px;
+    object-fit: cover;
+}
+
+/* Cards sản phẩm */
+.product-card {
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+    .product-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .product-card .card-title {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+/* Nút chính */
+.btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+    .btn-primary:hover {
+        filter: brightness(1.05);
+    }
+
+/* Footer */
+footer .social-icons a {
+    opacity: .9;
+}
+
+    footer .social-icons a:hover {
+        opacity: 1;
+    }
+
+/* Lưới sản phẩm responsive (nếu không dùng .row của Bootstrap) */
+.product-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* Badge giỏ hàng trong navbar */
+#cart-count {
+    font-size: .75rem;
+    transform: translateY(-2px);
+}
+
+/* Form filter (nếu có cột filter riêng) */
+.filter-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+    .filter-card h5 {
+        font-weight: 700;
+        color: #7a3f12;
+    }
+
+.btn-apply {
+    background: #8b4a1f;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+    .btn-apply:hover {
+        color: #fff;
+        filter: brightness(1.03);
+    }
+
+/* Gallery thumbnail cho trang chi tiết sản phẩm */
+.thumbnail-img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border 0.2s ease;
+}
+
+    .thumbnail-img.active-thumb,
+    .thumbnail-img:hover {
+        border-color: #0d6efd;
+    }
+
+/* ====== LOGIN PAGE ====== */
+
+.login-bg {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 56px); /* nếu navbar cao 56px, tùy layout */
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.login-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+.login-logo i {
+    color: #0d6efd;
+}
+
+.login-logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.login-social-btns .btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ====== REGISTER PAGE ====== */
+
+.register-bg {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 56px); /* chỉnh lại nếu header cao khác */
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.register-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+.register-logo i {
+    color: #0d6efd;
+}
+
+.register-logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Thanh hiển thị độ mạnh mật khẩu */
+.password-strength {
+    height: 5px;
+    margin-top: 5px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+/* ==== Cart page ==== */
+.cart-item-image {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+}
+/* ================== INVOICE PAGE ================== */
+
+.invoice-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 24px 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    font-size: 15px;
+    color: #212529;
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+    .invoice-header h1 {
+        font-size: 24px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+.invoice-shop-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.invoice-number,
+.invoice-date {
+    font-size: 13px;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.invoice-customer {
+    margin-bottom: 20px;
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+    .invoice-customer h5 {
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .invoice-customer p {
+        margin-bottom: 4px;
+    }
+
+.invoice-items h5 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Bảng chi tiết hóa đơn */
+.invoice-table {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+    .invoice-table thead th {
+        background-color: #f1f3f5;
+        border-bottom-width: 1px;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+        vertical-align: middle;
+    }
+
+/* Tổng kết */
+.invoice-summary {
+    margin-top: 20px;
+    max-width: 350px;
+    margin-left: auto;
+    font-size: 14px;
+}
+
+.invoice-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.invoice-summary-total {
+    font-weight: 700;
+    font-size: 15px;
+    border-top: 1px solid #dee2e6;
+    padding-top: 6px;
+}
+
+/* Footer */
+.invoice-footer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+    .invoice-footer p {
+        margin-bottom: 12px;
+    }
+
+.invoice-print-btn {
+    min-width: 170px;
+}
+
+/* ================== PRINT STYLE ================== */
+
+@media print {
+    /* Ẩn header, footer chung của site, nút chat, nút in... */
+    header,
+    footer,
+    #chat-support-btn,
+    #chat-support-box,
+    .btn,
+    .navbar,
+    .breadcrumb {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        padding: 0;
+        margin: 0;
+    }
+
+    .invoice-wrapper {
+        box-shadow: none;
+        margin: 0;
+        border-radius: 0;
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .invoice-print-btn {
+        display: none !important;
+    }
+}

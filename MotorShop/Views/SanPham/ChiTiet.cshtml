@@ -1,0 +1,289 @@
+﻿@model MotorShop.Models.SanPhamChiTietVM
+
+@{
+    ViewBag.Title = "Chi tiết - " + Model.TenSP;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var mainImg = (Model.HinhAnhList != null && Model.HinhAnhList.Any())
+        ? Model.HinhAnhList.First()
+        : (string.IsNullOrEmpty(Model.HinhAnh) ? "no-image.png" : Model.HinhAnh);
+
+    var mainImgUrl = Url.Content("~/Content/Images/" + mainImg);
+}
+
+<nav aria-label="breadcrumb" class="bg-light py-3 mb-4">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "SanPham")">Sản phẩm</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                @Model.TenSP
+            </li>
+        </ol>
+    </div>
+</nav>
+
+<section class="py-4">
+    <div class="container">
+        <div class="row">
+            <!-- CỘT HÌNH ẢNH -->
+            <div class="col-lg-6">
+                <div class="mb-4">
+                    <img id="product-detail-main-image"
+                         src="@mainImgUrl"
+                         class="img-fluid rounded"
+                         alt="@Model.TenSP"
+                         style="width:650px;height:auto;" />
+                </div>
+
+                @if (Model.HinhAnhList != null && Model.HinhAnhList.Count > 1)
+                {
+                    <div class="row row-cols-4 g-2" id="product-thumbnails-container">
+                        @for (int i = 0; i < Model.HinhAnhList.Count; i++)
+                        {
+                            var img = Model.HinhAnhList[i];
+                            var imgUrl = Url.Content("~/Content/Images/" + img);
+                            <div class="col">
+                                <img src="@imgUrl"
+                                     data-large="@imgUrl"
+                                     class="img-fluid rounded thumbnail-img @(i == 0 ? "active-thumb" : "")"
+                                     alt="@Model.TenSP thumbnail @(i + 1)" />
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- CỘT THÔNG TIN -->
+            <div class="col-lg-6">
+                <h1 class="mb-3">@Model.TenSP</h1>
+
+                <p class="text-muted mb-2">
+                    ID: <span>@Model.MaSP</span>
+                </p>
+
+                <div class="d-flex align-items-center mb-3">
+                    <div class="text-warning me-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="text-muted">(12 đánh giá)</span>
+                </div>
+
+                <div class="mb-4">
+                    <h2 class="text-primary">
+                        @string.Format("{0:0,0} VND", Model.Gia)
+                    </h2>
+                    <p class="text-success mb-1">
+                        <i class="fas fa-check-circle me-2"></i>@Model.TrangThai
+                    </p>
+                    <p class="text-muted mb-0">
+                        Hãng: <strong>@Model.TenHang</strong> |
+                        Danh mục: <strong>@Model.TenDM</strong>
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <h5>Mô tả sản phẩm</h5>
+                    <p>@Html.Raw(Model.MoTa)</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5>Thông số kỹ thuật</h5>
+
+                    @if (string.IsNullOrEmpty(Model.DongXe)
+                        && string.IsNullOrEmpty(Model.DungTich)
+                        && string.IsNullOrEmpty(Model.CongSuat)
+                        && string.IsNullOrEmpty(Model.MoMenXoan)
+                        && string.IsNullOrEmpty(Model.HopSo)
+                        && string.IsNullOrEmpty(Model.TrongLuong)
+                        && string.IsNullOrEmpty(Model.BaoHanh))
+                    {
+                        <p class="text-muted">Đang cập nhật thông số kỹ thuật.</p>
+                    }
+                    else
+                    {
+                        <table class="table table-bordered mb-0">
+                            <tbody>
+                                <tr>
+                                    <th style="width:200px;">Dòng xe</th>
+                                    <td>@Model.DongXe</td>
+                                </tr>
+                                <tr>
+                                    <th>Dung tích</th>
+                                    <td>@Model.DungTich</td>
+                                </tr>
+                                <tr>
+                                    <th>Công suất</th>
+                                    <td>@Model.CongSuat</td>
+                                </tr>
+                                <tr>
+                                    <th>Mô-men xoắn</th>
+                                    <td>@Model.MoMenXoan</td>
+                                </tr>
+                                <tr>
+                                    <th>Hộp số</th>
+                                    <td>@Model.HopSo</td>
+                                </tr>
+                                <tr>
+                                    <th>Trọng lượng</th>
+                                    <td>@Model.TrongLuong</td>
+                                </tr>
+                                <tr>
+                                    <th>Bảo hành</th>
+                                    <td>@Model.BaoHanh</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    }
+                </div>
+
+                <!-- NÚT GIỎ + YÊU THÍCH -->
+                <div class="d-flex align-items-center mb-4">
+                    <div class="me-3">
+                        <label for="quantity" class="form-label">Số lượng:</label>
+                        <input type="number"
+                               id="quantity"
+                               class="form-control"
+                               value="1"
+                               min="1"
+                               style="width:70px;" />
+                    </div>
+
+                    @* Thêm vào giỏ: gọi Cart/Add, controller sẽ kiểm tra đăng nhập *@
+                    <a class="btn btn-primary btn-lg"
+                       href="@Url.Action("Add", "Cart", new { id = Model.MaSP, returnUrl = Request.RawUrl })">
+                        <i class="fas fa-shopping-cart me-2"></i>Thêm vào giỏ hàng
+                    </a>
+                </div>
+
+                <div class="d-flex">
+                    @* Yêu thích: gọi Favorites/Add, controller sẽ kiểm tra đăng nhập *@
+                    <a class="btn btn-outline-secondary me-2"
+                       href="@Url.Action("Add", "Favorites", new { id = Model.MaSP, returnUrl = Request.RawUrl })">
+                        <i class="fas fa-heart me-2"></i>Yêu thích
+                    </a>
+
+                    <button class="btn btn-outline-secondary" type="button">
+                        <i class="fas fa-share-alt me-2"></i>Chia sẻ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ĐÁNH GIÁ (GỬI VỀ ADMIN KHIẾU NẠI) -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">Đánh giá / Khiếu nại sản phẩm</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- TÓM TẮT (demo) -->
+                            <div class="col-md-4 text-center">
+                                <h2 class="text-primary">4.5</h2>
+                                <div class="text-warning mb-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p class="text-muted">12 đánh giá (demo)</p>
+                            </div>
+
+                            <!-- FORM GỬI ĐÁNH GIÁ -->
+                            <div class="col-md-8">
+                                @using (Html.BeginForm(
+                                    "GuiDanhGia",
+                                    "SanPham",
+                                    FormMethod.Post,
+                                    new { id = "review-form" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("MaSP", Model.MaSP)
+
+                                    <h5 class="mb-3">Viết đánh giá / khiếu nại của bạn</h5>
+
+                                    <div class="mb-3">
+                                        <label for="rating" class="form-label">Đánh giá (số sao)</label>
+                                        <select id="rating" name="SoSao" class="form-select">
+                                            <option value="5">5 sao - Rất hài lòng</option>
+                                            <option value="4">4 sao - Hài lòng</option>
+                                            <option value="3">3 sao - Bình thường</option>
+                                            <option value="2">2 sao - Chưa tốt</option>
+                                            <option value="1">1 sao - Rất tệ</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="review-text" class="form-label">
+                                            Nội dung đánh giá / khiếu nại
+                                        </label>
+                                        <textarea id="review-text"
+                                                  name="NhanXet"
+                                                  class="form-control"
+                                                  rows="3"
+                                                  placeholder="Mô tả chi tiết vấn đề hoặc cảm nhận của bạn về sản phẩm..."></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">
+                                        Gửi đánh giá / khiếu nại
+                                    </button>
+
+                                    <small class="text-muted d-block mt-2">
+                                        * Đánh giá của bạn sẽ được gửi tới quản trị viên để xử lý trong mục Quản lý khiếu nại.
+                                    </small>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mainImg = document.getElementById('product-detail-main-image');
+            const thumbs = document.querySelectorAll('.thumbnail-img');
+
+            // Đổi hình chính khi click thumbnail
+            thumbs.forEach(function (thumb) {
+                thumb.addEventListener('click', function () {
+                    const largeSrc = this.getAttribute('data-large') || this.getAttribute('src');
+                    mainImg.src = largeSrc;
+
+                    thumbs.forEach(t => t.classList.remove('active-thumb'));
+                    this.classList.add('active-thumb');
+                });
+            });
+
+            // Demo xử lý form đánh giá
+            const reviewForm = document.getElementById('review-form');
+            if (reviewForm) {
+                reviewForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const reviewText = document.getElementById('review-text').value.trim();
+                    if (!reviewText) {
+                        alert('Vui lòng nhập nội dung đánh giá.');
+                        return;
+                    }
+                    alert('Cảm ơn bạn đã đánh giá sản phẩm!');
+                    reviewForm.reset();
+                });
+            }
+        });
+    </script>
+}

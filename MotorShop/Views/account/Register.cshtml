@@ -1,0 +1,203 @@
+﻿@model MotorShop.Models.RegisterVM
+@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5 auth-page">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-9 col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 auth-card">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h4 class="mb-0">
+                        <i class="fa fa-user-plus me-2"></i>
+                        Tạo tài khoản mới
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @* Thông báo sau khi đăng ký (nếu có) *@
+                    @if (TempData["RegisterSuccess"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["RegisterSuccess"]
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.HoTen, new { @class = "form-label fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                @Html.TextBoxFor(m => m.HoTen, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Nhập họ và tên"
+                                })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                @Html.TextBoxFor(m => m.Email, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Nhập email",
+                                    type = "email",
+                                    autocomplete = "email"
+                                })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.SoDienThoai, new { @class = "form-label fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                @Html.TextBoxFor(m => m.SoDienThoai, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Nhập số điện thoại"
+                                })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.DiaChi, new { @class = "form-label fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-map-marker-alt"></i></span>
+                                @Html.TextBoxFor(m => m.DiaChi, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Địa chỉ (không bắt buộc)"
+                                })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(m => m.MatKhau, new { @class = "form-label fw-semibold" })
+                                <div class="input-group" id="pw-group">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                    @Html.PasswordFor(m => m.MatKhau, new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Mật khẩu",
+                                        autocomplete = "new-password",
+                                        id = "MatKhau"
+                                    })
+                                    <button class="btn btn-outline-secondary" type="button" id="pw-toggle-register" aria-label="Hiện/ẩn mật khẩu">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+
+                                <div class="password-strength mt-2">
+                                    <div class="password-strength-bar" id="password-strength-bar"></div>
+                                </div>
+                                <small class="text-muted">Mật khẩu phải có ít nhất 6 ký tự</small>
+                                @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "text-danger small d-block" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(m => m.XacNhanMatKhau, new { @class = "form-label fw-semibold" })
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                    @Html.PasswordFor(m => m.XacNhanMatKhau, new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Nhập lại mật khẩu",
+                                        autocomplete = "new-password",
+                                        id = "XacNhanMatKhau"
+                                    })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.XacNhanMatKhau, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            @Html.CheckBoxFor(m => m.DongYDieuKhoan, new { @class = "form-check-input", id = "terms" })
+                            <label class="form-check-label" for="terms">
+                                Tôi đồng ý với <a href="#" class="text-primary">Điều khoản dịch vụ</a> và
+                                <a href="#" class="text-primary">Chính sách bảo mật</a>
+                            </label>
+                            @Html.ValidationMessageFor(m => m.DongYDieuKhoan, "", new { @class = "text-danger small d-block" })
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fa fa-user-plus me-2"></i>Đăng ký
+                        </button>
+
+                        <div class="text-center text-muted small">
+                            Đã có tài khoản?
+                            <a href="@Url.Action("Login","Account")" class="text-decoration-none">Đăng nhập ngay</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        (function () {
+            // Toggle hiện/ẩn mật khẩu
+            var btnToggle = document.getElementById('pw-toggle-register');
+            var inputPw = document.getElementById('MatKhau');
+            if (btnToggle && inputPw) {
+                btnToggle.addEventListener('click', function () {
+                    var isPw = inputPw.getAttribute('type') === 'password';
+                    inputPw.setAttribute('type', isPw ? 'text' : 'password');
+                    this.innerHTML = isPw ? '<i class="fa fa-eye-slash"></i>' : '<i class="fa fa-eye"></i>';
+                });
+            }
+
+            // Thanh đo độ mạnh mật khẩu
+            var strengthBar = document.getElementById('password-strength-bar');
+            if (inputPw && strengthBar) {
+                inputPw.addEventListener('input', function () {
+                    var pw = this.value || "";
+                    var strength = 0;
+
+                    if (pw.length >= 6) strength += 20;
+                    if (pw.length >= 8) strength += 20;
+                    if (/[A-Z]/.test(pw)) strength += 20;
+                    if (/[0-9]/.test(pw)) strength += 20;
+                    if (/[^A-Za-z0-9]/.test(pw)) strength += 20;
+
+                    strengthBar.style.width = strength + '%';
+
+                    if (strength < 40) {
+                        strengthBar.style.backgroundColor = '#dc3545';    // đỏ
+                    } else if (strength < 80) {
+                        strengthBar.style.backgroundColor = '#fd7e14';    // cam
+                    } else {
+                        strengthBar.style.backgroundColor = '#28a745';    // xanh
+                    }
+                });
+            }
+
+            // Validation kiểu Bootstrap
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+}

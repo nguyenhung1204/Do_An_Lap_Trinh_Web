@@ -1,0 +1,151 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5 auth-page">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Logo + tiêu đề -->
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                  style="width:56px;height:56px;background:#e3f2fd;">
+                                <i class="fa fa-motorcycle" style="font-size:26px;color:#0d6efd;"></i>
+                            </span>
+                        </div>
+                        <h3 class="fw-bold mb-1">MotorShop</h3>
+                        <p class="text-muted mb-0">Đăng nhập tài khoản</p>
+                    </div>
+
+                    @* Thông báo lỗi đăng nhập *@
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("returnUrl", ViewBag.ReturnUrl as string)
+
+                        <!-- Email / Tên đăng nhập -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email / Tên đăng nhập</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="fa fa-envelope"></i>
+                                </span>
+                                <input type="text"
+                                       name="TenDangNhap"
+                                       class="form-control"
+                                       placeholder="Nhập email hoặc tên đăng nhập"
+                                       required />
+                            </div>
+                        </div>
+
+                        <!-- Mật khẩu -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Mật khẩu</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="fa fa-lock"></i>
+                                </span>
+                                <input type="password"
+                                       name="MatKhau"
+                                       id="login-password"
+                                       class="form-control"
+                                       placeholder="Nhập mật khẩu"
+                                       required />
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btn-toggle-password"
+                                        tabindex="-1">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ghi nhớ + Quên mật khẩu -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" />
+                                <label class="form-check-label" for="rememberMe">
+                                    Ghi nhớ đăng nhập
+                                </label>
+                            </div>
+                            <a href="#" class="text-decoration-none small">Quên mật khẩu?</a>
+                        </div>
+
+                        <!-- Nút đăng nhập -->
+                        <button type="submit" class="btn w-100 text-white mb-3"
+                                style="background-color:#e53935;border-color:#e53935;">
+                            Đăng nhập
+                        </button>
+
+                        <!-- Link đăng ký -->
+                        <div class="text-center text-muted mb-3 small">
+                            Chưa có tài khoản?
+                            <a href="@Url.Action("Register","Account")" class="text-decoration-none">Đăng ký ngay</a>
+                        </div>
+
+                        <!-- Hoặc đăng nhập bằng -->
+                        <div class="text-center text-muted small mb-2">
+                            Hoặc đăng nhập bằng
+                        </div>
+                        <div class="d-flex justify-content-center gap-3 mb-2">
+                            <button type="button" class="btn btn-outline-secondary rounded-circle"
+                                    style="width:40px;height:40px;">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary rounded-circle"
+                                    style="width:40px;height:40px;">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary rounded-circle"
+                                    style="width:40px;height:40px;">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        (function () {
+            // Toggle hiện/ẩn mật khẩu
+            var btnToggle = document.getElementById('btn-toggle-password');
+            var inputPw = document.getElementById('login-password');
+            if (btnToggle && inputPw) {
+                btnToggle.addEventListener('click', function () {
+                    var isPw = inputPw.getAttribute('type') === 'password';
+                    inputPw.setAttribute('type', isPw ? 'text' : 'password');
+                    this.innerHTML = isPw
+                        ? '<i class="fa fa-eye-slash"></i>'
+                        : '<i class="fa fa-eye"></i>';
+                });
+            }
+
+            // Bootstrap client-side validation
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+}

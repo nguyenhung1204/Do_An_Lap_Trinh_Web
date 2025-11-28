@@ -1,0 +1,107 @@
+﻿<h2>ChiTietDonHang</h2>
+
+@model MotorShop.Models.AdminOrderDetailVM
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.DonHang.MaDH;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    var dh = Model.DonHang;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Đơn hàng #@dh.MaDH</h4>
+        <a href="@Url.Action("QuanLyDonHang", "Admin")" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light fw-semibold">
+                    Thông tin khách hàng
+                </div>
+                <div class="card-body">
+                    <p><strong>Khách hàng:</strong> @dh.TenNguoiNhan</p>
+                    <p><strong>SĐT:</strong> @dh.SDTNguoiNhan</p>
+                    <p><strong>Địa chỉ giao hàng:</strong> @dh.DiaChiGiaoHang</p>
+                    @if (!string.IsNullOrWhiteSpace(dh.GhiChu))
+                    {
+                        <p><strong>Ghi chú:</strong> @dh.GhiChu</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light fw-semibold">
+                    Thông tin đơn hàng
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Ngày đặt:</strong>
+                        @(dh.NgayDat.HasValue
+                            ? dh.NgayDat.Value.ToString("dd/MM/yyyy HH:mm")
+                            : "")
+                    </p>
+                    <p><strong>Trạng thái:</strong> @dh.TrangThai</p>
+                    <p><strong>Hình thức thanh toán:</strong> @dh.PhuongThucThanhToan</p>
+                    <p>
+                        <strong>Tổng tiền:</strong>
+                        @string.Format("{0:N0} VND", dh.TongTien ?? 0)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light fw-semibold">
+            Danh sách sản phẩm
+        </div>
+        <div class="card-body p-0">
+            <table class="table mb-0 table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int stt = 1;
+                        foreach (var item in Model.ChiTiet)
+                        {
+                            var tenSp = item.SanPham != null
+                                ? item.SanPham.TenSP
+                                : ("Mã SP: " + item.MaSP);
+
+                            var donGia = item.SanPham != null
+                                ? (item.SanPham.Gia ?? 0)
+                                : 0;
+
+                            var thanhTien = item.ThanhTien ?? (donGia * item.SoLuong);
+                            <tr>
+                                <td>@(stt++)</td>
+                                <td>@tenSp</td>
+                                <td class="text-center">@item.SoLuong</td>
+                                <td class="text-end">
+                                    @string.Format("{0:N0} VND", donGia)
+                                </td>
+                                <td class="text-end">
+                                    @string.Format("{0:N0} VND", thanhTien)
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

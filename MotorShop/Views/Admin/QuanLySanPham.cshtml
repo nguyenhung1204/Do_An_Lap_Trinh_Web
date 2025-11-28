@@ -1,0 +1,79 @@
+﻿@model IEnumerable<MotorShop.Models.SanPham>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Quản lý sản phẩm</h3>
+
+    <a href="@Url.Action("ThemSanPham", "Admin")" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Thêm sản phẩm
+    </a>
+</div>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["msg"]
+    </div>
+}
+
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Hãng</th>
+            <th class="text-end">Giá bán</th>
+            <th class="text-center">Tồn kho</th>
+            <th class="text-center">Trạng thái</th>
+            <th class="text-end">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sp in Model)
+        {
+            <tr>
+                <td>@sp.MaSP</td>
+                <td>
+                    <div class="d-flex align-items-center">
+                        <img src="@Url.Content("~/Content/Images/" + (sp.HinhAnh ?? "no-image.png"))"
+                             alt="@sp.TenSP"
+                             class="me-2 rounded"
+                             style="width:60px;height:40px;object-fit:cover;" />
+                        <div>
+                            <div class="fw-semibold">@sp.TenSP</div>
+                        </div>
+                    </div>
+                </td>
+                <td>@(sp.DanhMuc != null ? sp.DanhMuc.TenDM : "")</td>
+                <td>@(sp.HangXe != null ? sp.HangXe.TenHang : "")</td>
+
+                <td class="text-end">
+                    @string.Format("{0:N0} VND", sp.Gia ?? 0)
+                </td>
+                <td class="text-center">@sp.SoLuongTon</td>
+                <td class="text-center">
+                    <span class="badge bg-@(sp.TrangThai == "Còn hàng" ? "success" : "secondary")">
+                        @sp.TrangThai
+                    </span>
+                </td>
+                <td class="text-end">
+                    <a href="@Url.Action("SuaSanPham", "Admin", new { id = sp.MaSP })"
+                       class="btn btn-sm btn-outline-primary me-1">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+
+                    <a href="@Url.Action("XoaSanPham", "Admin", new { id = sp.MaSP })"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Bạn chắc chắn muốn xóa sản phẩm này?');">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

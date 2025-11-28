@@ -1,0 +1,37 @@
+﻿@model IEnumerable<MotorShop.Models.AdminChatUserVM>
+@{
+    ViewBag.Title = "Chat hỗ trợ";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h3>Danh sách khách hàng đang chat</h3>
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            
+            <th>Khách hàng</th>
+            <th>Email</th>
+            <th>Thời gian tin cuối</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int stt = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenKhach</td>
+                    <td>@item.Email</td>
+                    <td>@item.TinCuoi.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary"
+                           href="@Url.Action("ChatVoiKhach", "Admin", new { id = item.MaND })">
+                            Chat
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

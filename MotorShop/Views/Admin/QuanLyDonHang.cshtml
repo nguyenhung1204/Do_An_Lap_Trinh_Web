@@ -1,0 +1,98 @@
+﻿@model IEnumerable<MotorShop.Models.DonHang>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Quản lý đơn hàng</h4>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Ngày đặt</th>
+                        <th>Khách hàng</th>
+                        <th class="text-end">Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var dh in Model)
+                    {
+                        <tr>
+                            <td>@dh.MaDH</td>
+                            <td>
+                                @(dh.NgayDat.HasValue
+                                    ? dh.NgayDat.Value.ToString("dd/MM/yyyy HH:mm")
+                                    : "")
+                            </td>
+                            <td>@dh.TenNguoiNhan</td>
+                            <td class="text-end">
+                                @string.Format("{0:N0} VND", dh.TongTien ?? 0)
+                            </td>
+                            <td>
+                                @{
+                                    var badgeClass = "bg-secondary";
+                                    if (dh.TrangThai == "Chờ xử lý")
+                                    {
+                                        badgeClass = "bg-warning text-dark";
+                                    }
+                                    else if (dh.TrangThai == "Đang giao")
+                                    {
+                                        badgeClass = "bg-info text-dark";
+                                    }
+                                    else if (dh.TrangThai == "Đã hoàn thành")
+                                    {
+                                        badgeClass = "bg-success";
+                                    }
+                                    else if (dh.TrangThai == "Đã hủy")
+                                    {
+                                        badgeClass = "bg-danger";
+                                    }
+                                }
+                                <span class="badge @badgeClass">
+                                    @dh.TrangThai
+                                </span>
+                            </td>
+                            <td class="text-end">
+
+                                @* Nút "Đã giao" – chỉ hiện nếu chưa hoàn thành *@
+                                @if (dh.TrangThai != "Đã hoàn thành")
+                                {
+                                    using (Html.BeginForm(
+                                        "XacNhanDaGiao",      // Action
+                                        "Admin",              // Controller
+                                        new { id = dh.MaDH }, // route values
+                                        FormMethod.Post,
+                                        new
+                                        {
+                                            @class = "d-inline",
+                                            onsubmit = "return confirm('Xác nhận đơn này đã giao xong cho khách?');"
+                                        }))
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-success me-1">
+                                            <i class="fa fa-check me-1"></i> Đã giao
+                                        </button>
+                                    }
+                                }
+
+                                @* Nút xem chi tiết *@
+                                <a href="@Url.Action("ChiTietDonHang", "Admin", new { id = dh.MaDH })"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="fa fa-eye me-1"></i> Chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

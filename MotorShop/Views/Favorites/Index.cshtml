@@ -1,0 +1,47 @@
+﻿@model MotorShop.Models.FavoritesVM
+@{
+    ViewBag.Title = "Yêu thích";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 class="mb-3">Danh sách yêu thích (@Model.Count)</h2>
+
+@if (!Model.Items.Any())
+{
+    <div class="alert alert-info">Chưa có sản phẩm nào trong danh sách yêu thích.</div>
+}
+else
+{
+    <div class="text-end mb-2">
+        <a class="btn btn-outline-danger btn-sm" href="@Url.Action("Clear","Favorites", new { returnUrl = Request.RawUrl })">
+            Xoá tất cả
+        </a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model.Items)
+        {
+            var img = string.IsNullOrWhiteSpace(item.HinhAnh)
+                ? Url.Content("~/Content/Images/no-image.png")
+                : Url.Content("~/Content/Images/" + item.HinhAnh);
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 product-card">
+                    <img class="card-img-top" src="@img" alt="@item.TenSP" />
+                    <div class="card-body">
+                        <h5 class="card-title">@item.TenSP</h5>
+                        <p class="text-muted">@item.TenHang | @item.TenDM</p>
+                        <h5 class="text-primary">@string.Format("{0:0,0} VND", item.GiaBan)</h5>
+                    </div>
+                    <div class="card-footer bg-transparent d-grid gap-2">
+                        <a class="btn btn-outline-primary"
+                           href="@Url.Action("Details","Products", new { id = item.MaSP })">Xem chi tiết</a>
+                        <a class="btn btn-danger"
+                           href="@Url.Action("Remove","Favorites", new { id = item.MaSP, returnUrl = Request.RawUrl })">
+                            <i class="fa fa-heart-broken me-1"></i> Bỏ khỏi yêu thích
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

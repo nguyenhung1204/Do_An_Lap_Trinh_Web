@@ -1,0 +1,32 @@
+﻿@model IEnumerable<MotorShop.Models.LoaiSanPhamVM>
+
+@{
+    ViewBag.Title = "Loại sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Thống kê theo danh mục</h5>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã danh mục</th>
+                    <th>Tên danh mục</th>
+                    <th class="text-end">Số sản phẩm</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dm in Model)
+                {
+                    <tr>
+                        <td>@dm.MaDM</td>
+                        <td>@dm.TenDM</td>
+                        <td class="text-end">@dm.SoSanPham</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

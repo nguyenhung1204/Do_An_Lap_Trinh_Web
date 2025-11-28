@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{69863F85-668D-4F08-B1A5-46EDC84E6B63}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MotorShop</RootNamespace>
+    <AssemblyName>MotorShop</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\CartController.cs" />
+    <Compile Include="Controllers\ChatController.cs" />
+    <Compile Include="Controllers\FavoritesController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ProductsController.cs" />
+    <Compile Include="Controllers\SanPhamController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AdminChatUserVM.cs" />
+    <Compile Include="Models\AdminDashboardVM.cs" />
+    <Compile Include="Models\AdminOrderDetailVM.cs" />
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\CartVM.cs" />
+    <Compile Include="Models\ChatMessage.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChiTietDonHang.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DanhGia.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DanhMuc.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DoanhThuNgayVM.cs" />
+    <Compile Include="Models\DonHang.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FavoritesVM.cs" />
+    <Compile Include="Models\HangXe.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HinhAnhSanPham.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InvoiceVM.cs" />
+    <Compile Include="Models\KhieuNaiAdminVM.cs" />
+    <Compile Include="Models\KhuyenMai.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoginVM.cs" />
+    <Compile Include="Models\NguoiDung.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductCardVM.cs" />
+    <Compile Include="Models\Ql_motor.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ql_motor.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Ql_motor.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Ql_motor.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ql_motor.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RegisterVM.cs" />
+    <Compile Include="Models\SanPham.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SanPhamChiTietVM.cs" />
+    <Compile Include="Models\ThongSoKT.cs">
+      <DependentUpon>Ql_motor.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\images\admin.css" />
+    <Content Include="Content\images\backgroundvid.mp4" />
+    <Content Include="Content\images\BMW F 900 R 1.jpg" />
+    <Content Include="Content\images\BMW F 900 R 2.jpg" />
+    <Content Include="Content\images\BMW F 900 R 3.jpg" />
+    <Content Include="Content\images\BMW F 900 R 4.jpg" />
+    <Content Include="Content\images\BMW F 900 XR 1.jpg" />
+    <Content Include="Content\images\BMW F 900 XR 2.jpg" />
+    <Content Include="Content\images\BMW F 900 XR 3.jpg" />
+    <Content Include="Content\images\BMW F 900 XR 4.jpg" />
+    <Content Include="Content\images\BMW R 1250 GS Adventure 1.jpg" />
+    <Content Include="Content\images\BMW R 1250 GS Adventure 2.jpg" />
+    <Content Include="Content\images\BMW R 1250 GS Adventure 3.jpg" />
+    <Content Include="Content\images\BMW R 1250 GS Adventure 4.jpg" />
+    <Content Include="Content\images\BMW R 1250 RT 1.jpg" />
+    <Content Include="Content\images\BMW R 1250 RT 2.jpg" />
+    <Content Include="Content\images\BMW R 1250 RT 3.jpg" />
+    <Content Include="Content\images\BMW R 1250 RT 4.jpg" />
+    <Content Include="Content\images\BMW R 18 1.jpg" />
+    <Content Include="Content\images\BMW R 18 2.jpg" />
+    <Content Include="Content\images\BMW R 18 3.jpg" />
+    <Content Include="Content\images\BMW R 18 4.jpg" />
+    <Content Include="Content\images\BMW R 18 B 1.jpg" />
+    <Content Include="Content\images\BMW R 18 B 2.jpg" />
+    <Content Include="Content\images\BMW R 18 B 3.jpg" />
+    <Content Include="Content\images\BMW R 18 B 4.jpg" />
+    <Content Include="Content\images\BMW R 18 Transcontinental 1.jpg" />
+    <Content Include="Content\images\BMW R 18 Transcontinental 2.jpg" />
+    <Content Include="Content\images\BMW R 18 Transcontinental 3.jpg" />
+    <Content Include="Content\images\BMW R 18 Transcontinental 4.jpg" />
+    <Content Include="Content\images\BMW S 1000 R 1.jpg" />
+    <Content Include="Content\images\BMW S 1000 R 2.jpg" />
+    <Content Include="Content\images\BMW S 1000 R 3.jpg" />
+    <Content Include="Content\images\BMW S 1000 R 4.jpg" />
+    <Content Include="Content\images\bo-quan-ao-giap-moto-a3.jpg" />
+    <Content Include="Content\images\BWM S1000 R  1.jpg" />
+    <Content Include="Content\images\BWM S1000 R 2.jpeg" />
+    <Content Include="Content\images\BWM S1000 R 3.jpeg" />
+    <Content Include="Content\images\BWM S1000 R 4.jpg" />
+    <Content Include="Content\images\BWM S1000 R 5.png" />
+    <Content Include="Content\images\BWM S1000 R.jpg" />
+    <Content Include="Content\images\Continental GT 1.jpg" />
+    <Content Include="Content\images\Continental GT 2.jpg" />
+    <Content Include="Content\images\Continental GT 3.jpg" />
+    <Content Include="Content\images\Continental GT 4.jpg" />
+    <Content Include="Content\images\Ducati Panigale V4.jpg" />
+    <Content Include="Content\images\Ducati Panigale V4_1.jpg" />
+    <Content Include="Content\images\Ducati Panigale V4_2.jpg" />
+    <Content Include="Content\images\Ducati Panigale V4_3.jpg" />
+    <Content Include="Content\images\gia-do-dien-thoai-motowolf-mh1-kep-ghi-dong-mau-do.jpg" />
+    <Content Include="Content\images\găng tay bảo hộ.jpg" />
+    <Content Include="Content\images\Harley Road Glide 1.jpg" />
+    <Content Include="Content\images\Harley Road Glide 2.jpg" />
+    <Content Include="Content\images\Harley Road Glide 3.jpg" />
+    <Content Include="Content\images\Harley Road Glide 4.jpg" />
+    <Content Include="Content\images\Harley Road King Special 1.jpg" />
+    <Content Include="Content\images\Harley Road King Special 2.jpg" />
+    <Content Include="Content\images\Harley Road King Special 3.jpg" />
+    <Content Include="Content\images\Harley Road King Special 4.jpg" />
+    <Content Include="Content\images\Harley Street Glide 1.jpg" />
+    <Content Include="Content\images\Harley Street Glide 2.jpg" />
+    <Content Include="Content\images\Harley Street Glide 3.jpg" />
+    <Content Include="Content\images\Harley Street Glide 4.jpg" />
+    <Content Include="Content\images\Himalayan 1.jpg" />
+    <Content Include="Content\images\Himalayan 2.jpg" />
+    <Content Include="Content\images\Himalayan 3.jpg" />
+    <Content Include="Content\images\Himalayan 4.jpg" />
+    <Content Include="Content\images\Honda CBR1000RR_1.jpg" />
+    <Content Include="Content\images\Honda CBR1000RR_2.jpg" />
+    <Content Include="Content\images\Honda CBR1000RR_3.jpg" />
+    <Content Include="Content\images\HondaCBR1000RR.jpg" />
+    <Content Include="Content\images\Interceptor 1.jpg" />
+    <Content Include="Content\images\Interceptor 2.jpg" />
+    <Content Include="Content\images\Interceptor 3.jpg" />
+    <Content Include="Content\images\Interceptor 4.jpg" />
+    <Content Include="Content\images\khóa chống trộm.jpg" />
+    <Content Include="Content\images\kính chắn gió moto.jpg" />
+    <Content Include="Content\images\Ninja ZX-10R ABS 1.jpg" />
+    <Content Include="Content\images\Ninja ZX-10R ABS 2.jpg" />
+    <Content Include="Content\images\Ninja ZX-10R ABS 3.jpg" />
+    <Content Include="Content\images\Ninja ZX-10R ABS 4.jpg" />
+    <Content Include="Content\images\Ninja ZX-4R 1.jpg" />
+    <Content Include="Content\images\Ninja ZX-4R 2.jpg" />
+    <Content Include="Content\images\Ninja ZX-4R 3.jpg" />
+    <Content Include="Content\images\Ninja ZX-4R 4.jpg" />
+    <Content Include="Content\images\Nón bảo hiểm full face.jpg" />
+    <Content Include="Content\images\Screenshot 2025-11-24 073748.jpg" />
+    <Content Include="Content\images\thung-sau-xe-may-givi-b27n-1.jpg" />
+    <Content Include="Content\images\W800 ABS 1.jpg" />
+    <Content Include="Content\images\W800 ABS 2.jpg" />
+    <Content Include="Content\images\W800 ABS 3.jpg" />
+    <Content Include="Content\images\W800 ABS 4.jpg" />
+    <Content Include="Content\images\Yamaha R1.jpg" />
+    <Content Include="Content\images\Yamaha R1_1.jpg" />
+    <Content Include="Content\images\Yamaha R1_2.jpg" />
+    <Content Include="Content\images\Yamaha R1_3.jpg" />
+    <Content Include="Content\images\ống xã.jpg" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\Ql_motor.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Ql_motor.edmx</DependentUpon>
+      <LastGenOutput>Ql_motor.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Ql_motor.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Ql_motor.edmx</DependentUpon>
+      <LastGenOutput>Ql_motor.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <EntityDeploy Include="Models\Ql_motor.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Ql_motor.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Ql_motor.edmx.diagram">
+      <DependentUpon>Ql_motor.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\products\Details.cshtml" />
+    <Content Include="Views\products\Index.cshtml" />
+    <Content Include="Views\account\Login.cshtml" />
+    <Content Include="Views\cart\Index.cshtml" />
+    <Content Include="Views\Favorites\Index.cshtml" />
+    <Content Include="Views\SanPham\ChiTiet.cshtml" />
+    <Content Include="Views\account\Register.cshtml" />
+    <Content Include="Views\cart\Invoice.cshtml" />
+    <Content Include="Views\Shared\View.cshtml" />
+    <Content Include="Views\Admin\Dashboard.cshtml" />
+    <Content Include="Views\Admin\QuanLyDonHang.cshtml" />
+    <Content Include="Views\Admin\QuanLyNguoiDung.cshtml" />
+    <Content Include="Views\Admin\LoaiSanPham.cshtml" />
+    <Content Include="Views\Admin\QuanLyKhieuNai.cshtml" />
+    <Content Include="Views\Admin\TinNhanHoTro.cshtml" />
+    <Content Include="Views\Shared\_AdminSidebar.cshtml" />
+    <Content Include="Views\Admin\ChiTietDonHang.cshtml" />
+    <Content Include="Views\Admin\ThemSanPham.cshtml" />
+    <Content Include="Views\Admin\SuaSanPham.cshtml" />
+    <Content Include="Views\Admin\XoaSanPham.cshtml" />
+    <Content Include="Views\Admin\QuanLySanPham.cshtml" />
+    <Content Include="Views\account\Profile.cshtml" />
+    <Content Include="Views\Admin\ThemNguoiDung.cshtml" />
+    <Content Include="Views\Admin\QuanLyChat.cshtml" />
+    <Content Include="Views\Admin\ChatVoiKhach.cshtml" />
+    <Content Include="Views\account\EditProfile.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\base\" />
+    <Folder Include="Views\Chat\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52826</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:52826/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

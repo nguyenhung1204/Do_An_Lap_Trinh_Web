@@ -1,0 +1,79 @@
+﻿@model IEnumerable<MotorShop.Models.NguoiDung>
+
+@{
+    ViewBag.Title = "Quản lý người dùng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Danh sách người dùng</h5>
+        <a href="@Url.Action("ThemNguoiDung", "Admin")"
+           class="btn btn-sm btn-success">
+            <i class="fas fa-user-plus me-1"></i> Thêm người dùng
+        </a>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã ND</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>SĐT</th>
+                    <th>Vai trò</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <em>Chưa có người dùng nào.</em>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.MaND</td>
+                            <td>@u.TenDangNhap</td>
+                            <td>@u.HoTen</td>
+                            <td>@u.Email</td>
+                            <td>@u.SoDienThoai</td>
+                            <td>
+                                <span class="badge @(u.VaiTro == "Admin" ? "bg-danger" : "bg-info text-dark")">
+                                    @u.VaiTro
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                @* Nút Xóa *@
+                                @using (Html.BeginForm(
+                                    "XoaNguoiDung",      // Action
+                                    "Admin",             // Controller
+                                    new { id = u.MaND }, // route values
+                                    FormMethod.Post,
+                                    new
+                                    {
+                                        @class = "d-inline",
+                                        onsubmit = "return confirm('Bạn chắc chắn muốn xóa người dùng này?');"
+                                    }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash-alt me-1"></i> Xóa
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

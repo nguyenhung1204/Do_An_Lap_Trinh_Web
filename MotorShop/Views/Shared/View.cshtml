@@ -1,0 +1,122 @@
+﻿@{
+    Layout = null;
+    var title = ViewBag.Title as string ?? "TechSecond Admin Dashboard";
+    var userName = ViewBag.AdminName as string ?? "Nguyễn Văn Admin";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <!-- CSS admin riêng -->
+    <link href="~/Content/admin.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="admin-wrapper d-flex">
+
+        <!-- SIDEBAR -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-header text-center py-3">
+                <div class="sidebar-title">Admin Panel</div>
+            </div>
+
+            <div class="sidebar-section-title px-3 mt-2 mb-1">
+                <span>User Panel</span>
+            </div>
+
+            <ul class="nav flex-column sidebar-menu">
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "Dashboard" ? "active" : "")"
+                       href="@Url.Action("Dashboard","Admin")">
+                        <i class="fa-solid fa-chart-line me-2"></i> Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "SanPham" ? "active" : "")"
+                       href="@Url.Action("QuanLySanPham","Admin")">
+                        <i class="fa-solid fa-box-open me-2"></i> Quản lý sản phẩm
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "DonHang" ? "active" : "")"
+                       href="@Url.Action("QuanLyDonHang","Admin")">
+                        <i class="fa-solid fa-receipt me-2"></i> Quản lý đơn hàng
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "NguoiDung" ? "active" : "")"
+                       href="@Url.Action("QuanLyNguoiDung","Admin")">
+                        <i class="fa-solid fa-users me-2"></i> Quản lý người dùng
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "LoaiSanPham" ? "active" : "")"
+                       href="@Url.Action("LoaiSanPham","Admin")">
+                        <i class="fa-solid fa-layer-group me-2"></i> Loại sản phẩm
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "KhieuNai" ? "active" : "")"
+                       href="@Url.Action("QuanLyKhieuNai","Admin")">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> Quản lý khiếu nại
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "TinNhan" ? "active" : "")"
+                       href="@Url.Action("TinNhanHoTro","Admin")">
+                        <i class="fa-solid fa-comments me-2"></i> Tin nhắn / Hỗ trợ
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer mt-auto p-3">
+                <a href="@Url.Action("Logout","Account")" class="logout-link">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main flex-grow-1">
+            <!-- TOPBAR -->
+            <header class="admin-topbar d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 fw-semibold">Dashboard quản trị</h4>
+
+                <div class="topbar-user d-flex align-items-center gap-2">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-name">@userName</div>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+            <footer class="admin-footer text-center">
+                © 2025 - TechSecond Admin Dashboard
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

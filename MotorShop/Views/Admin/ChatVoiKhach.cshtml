@@ -1,0 +1,86 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int maNd = (int)ViewBag.MaND;
+    string tenKhach = ViewBag.TenKhach as string;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                Chat với: <strong>@tenKhach</strong>
+            </div>
+            <div class="card-body" id="chat-messages-admin"
+                 style="height:400px; overflow-y:auto; font-size:14px;">
+                Đang tải tin nhắn...
+            </div>
+            <div class="card-footer">
+                <form id="chat-form-admin" class="d-flex">
+                    <input type="text" id="chat-input-admin" class="form-control me-2"
+                           placeholder="Nhập nội dung trả lời..." />
+                    <button type="submit" class="btn btn-primary">Gửi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        (function () {
+            var maNd = @maNd;
+            var box = $("#chat-messages-admin");
+            var input = $("#chat-input-admin");
+            var form = $("#chat-form-admin");
+
+            var urls = {
+                load: '@Url.Action("GetMessagesAdmin","Admin")',
+                send: '@Url.Action("AdminSendMessage","Admin")'
+            };
+
+            function render(list) {
+                box.empty();
+                list.forEach(function (m) {
+                    var align = m.laAdmin ? "right" : "left";
+                    var bg = m.laAdmin ? "#d1e7dd" : "#f8f9fa";
+                    var who = m.laAdmin ? "Admin" : "KH";
+
+                    var html = "<div style='text-align:" + align + "; margin:6px 0;'>" +
+                        "<span style='background:" + bg + "; padding:6px 10px; border-radius:14px; display:inline-block;'>" +
+                        "<strong>" + who + ":</strong> " + $("<div>").text(m.noiDung).html() +
+                        "<br><small style='color:#888;'>" + m.thoiGian + "</small>" +
+                        "</span></div>";
+
+                    box.append(html);
+                });
+                box.scrollTop(box[0].scrollHeight);
+            }
+
+            function load() {
+                $.getJSON(urls.load, { maNd: maNd }, function (res) {
+                    if (res.ok) {
+                        render(res.data);
+                    }
+                });
+            }
+
+            form.on("submit", function (e) {
+                e.preventDefault();
+                var msg = (input.val() || "").trim();
+                if (!msg) return;
+
+                $.post(urls.send, { maNd: maNd, message: msg }, function (res) {
+                    if (res.ok) {
+                        input.val("");
+                        load();
+                    } else {
+                        alert("Gửi không thành công!");
+                    }
+                });
+            });
+
+            load();
+            setInterval(load, 5000);
+        })();
+    </script>
+}

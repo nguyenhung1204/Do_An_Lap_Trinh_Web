@@ -1,0 +1,93 @@
+﻿
+
+@model MotorShop.Models.AdminProductVM
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h3 class="mb-4">Sửa sản phẩm</h3>
+
+@using (Html.BeginForm("SuaSanPham", "Admin", FormMethod.Post,
+          new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaSP)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TenSP, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.TenSP,
+                    new { @class = "form-control", placeholder = "Nhập tên sản phẩm..." })
+                @Html.ValidationMessageFor(m => m.TenSP, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.Label("Danh mục", new { @class = "form-label fw-semibold" })
+                @Html.DropDownListFor(m => m.MaDM,
+                    (SelectList)ViewBag.MaDM,
+                    "-- Chọn danh mục --",
+                    new { @class = "form-select" })
+            </div>
+
+            <div class="mb-3">
+                @Html.Label("Hãng xe", new { @class = "form-label fw-semibold" })
+                @Html.DropDownListFor(m => m.MaHang,
+                    (SelectList)ViewBag.MaHang,
+                    "-- Chọn hãng --",
+                    new { @class = "form-select" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Gia, "Giá bán (VND)", new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Gia,
+                    new { @class = "form-control", placeholder = "Ví dụ: 150000000" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.SoLuongTon, "Số lượng", new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.SoLuongTon,
+                    new { @class = "form-control", placeholder = "Nhập số lượng" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TrangThai, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.TrangThai,
+                    new { @class = "form-control", placeholder = "Còn hàng / Hết hàng" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Ảnh bìa sản phẩm</label>
+                <input type="file" name="AnhBia" class="form-control" />
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <div class="mt-2">
+                        <span class="text-muted small d-block">Ảnh hiện tại:</span>
+                        <img src="@Url.Content("~/Content/Images/" + Model.HinhAnh)"
+                             style="width:120px;height:120px;object-fit:cover;border-radius:6px;" />
+                    </div>
+                }
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+            <div class="mb-3">
+                @Html.LabelFor(m => m.MoTa, "Mô tả chi tiết", new { @class = "form-label fw-semibold" })
+                @Html.TextAreaFor(m => m.MoTa,
+                    10, 40,
+                    new { @class = "form-control" })
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4">
+        <i class="bi bi-save me-1"></i> Lưu thay đổi
+    </button>
+    <a href="@Url.Action("QuanLySanPham","Admin")" class="btn btn-outline-secondary ms-2">
+        Hủy
+    </a>
+}

@@ -1,0 +1,382 @@
+﻿@{
+    // Lấy user + đếm giỏ / yêu thích (được set trong BaseController)
+    var user = ViewBag.CurrentUser as MotorShop.Models.NguoiDung
+               ?? Session["kh"] as MotorShop.Models.NguoiDung;
+
+    int cartCount = (int?)ViewBag.CartCount ?? 0;
+    int favCount = (int?)ViewBag.FavCount ?? 0;
+
+    var controller = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+    var action = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+
+    var title = ViewBag.Title as string ?? "MotorShop - Cửa hàng xe motor";
+}
+@using MotorShop.Models
+@{
+    var use = ViewBag.CurrentUser as NguoiDung;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@title</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="~/Content/Site.css" />
+
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #1d3557;
+            --light-color: #f1faee;
+        }
+
+        body {
+            padding-top: 80px;
+        }
+
+        .sticky-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            transition: top .3s;
+        }
+
+        .hide-navbar {
+            top: -80px;
+        }
+
+        .product-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hero-video {
+            width: 100%;
+            max-height: 1000px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="bg-dark py-3">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold" href="@Url.Action("Index","Home")">
+                        <i class="fas fa-motorcycle me-2"></i>MotorShop
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link @(controller=="Home" && action=="Index" ? "active" : "")"
+                                   href="@Url.Action("Index","Home")">Trang chủ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(controller=="Products" ? "active" : "")"
+                                   href="@Url.Action("Index","Products")">Sản phẩm</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Dashboard","Admin")">Quản Lý</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex align-items-center">
+                            <!-- Tìm kiếm (đẩy sang trang sản phẩm) -->
+                            <form class="d-flex me-3" method="get" action="@Url.Action("Index","SanPham")">
+                                <input class="form-control form-control-sm me-2" type="search" name="q"
+                                       placeholder="Tìm kiếm..." value="@Request["q"]" />
+                                <button class="btn btn-outline-light btn-sm" type="submit">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </form>
+
+                            <!-- Nút Yêu thích -->
+                            <a href="@Url.Action("Index","Favorites")"
+                               class="btn btn-outline-light btn-sm position-relative me-2">
+                                <i class="fas fa-heart"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @favCount
+                                </span>
+                            </a>
+
+                            <!-- Nút Giỏ hàng -->
+                            <a href="@Url.Action("Index","Cart")"
+                               class="btn btn-outline-light btn-sm position-relative me-3">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @cartCount
+                                </span>
+                            </a>
+
+                            <!-- Tài khoản -->
+                            @if (user == null)
+                            {
+                                <a href='@Url.Action("Login","Account", new { returnUrl = Request.RawUrl })'
+                                   class="btn btn-primary btn-sm">
+                                    <i class="fas fa-user"></i> Đăng nhập
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="dropdown">
+                                    <a href="#" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fas fa-user me-1"></i>
+                                        @(string.IsNullOrWhiteSpace(user.HoTen) ? user.TenDangNhap : user.HoTen)
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <a class="dropdown-item" href="@Url.Action("Profile","Account")">
+                                                <i class="fas fa-id-card me-2"></i>Hồ sơ
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="@Url.Action("Logout","Account")">
+                                                <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner video (optional) -->
+    @RenderSection("heroVideo", required: false)
+
+    <!-- Slider (optional) -->
+    @RenderSection("slider", required: false)
+
+    <!-- Nội dung chính -->
+    <main class="container my-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-motorcycle me-2"></i>MotorShop</h5>
+                    <p>Chuyên cung cấp các dòng xe motor cao cấp, chính hãng với giá cả hợp lý nhất.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Liên kết</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index","Home")" class="text-white">Trang chủ</a></li>
+                        <li><a href="@Url.Action("Index","SanPham")" class="text-white">Sản phẩm</a></li>
+                        <li><a href="@Url.Action("About","Home")" class="text-white">Giới thiệu</a></li>
+                        <li><a href="@Url.Action("Contact","Home")" class="text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Hỗ trợ</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Câu hỏi thường gặp</a></li>
+                        <li><a href="#" class="text-white">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="text-white">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#" class="text-white">Thanh toán & giao nhận</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Liên hệ</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone me-2"></i> (028) 1234 5678</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@motorshop.vn</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; @DateTime.Now.Year MotorShop. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Designed with <i class="fas fa-heart text-danger"></i> by MotorShop Team</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nút mở chat -->
+    <button id="chat-support-btn"
+            style="position:fixed; bottom:32px; right:32px; z-index:2000; background:#0d6efd; color:#fff; border:none; border-radius:50%; width:56px; height:56px; box-shadow:0 2px 8px rgba(0,0,0,.2); display:flex; align-items:center; justify-content:center; font-size:24px; cursor:pointer;">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Hộp chat -->
+    <div id="chat-support-box"
+         style="display:none; position:fixed; bottom:100px; right:32px; width:320px; max-width:90vw; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.25); z-index:2001;">
+        <div style="background:#0d6efd; color:#fff; padding:10px 14px; border-radius:12px 12px 0 0; display:flex; justify-content:space-between; align-items:center;">
+            <span><i class="fas fa-headset me-2"></i>Hỗ trợ khách hàng</span>
+            <button id="close-chat-support"
+                    style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">
+                &times;
+            </button>
+        </div>
+        <div id="chat-support-messages"
+             style="padding:10px 14px; min-height:120px; max-height:260px; overflow-y:auto; font-size:14px;">
+            <div style="margin-bottom:8px; color:#555;">Xin chào! Bạn cần hỗ trợ gì? Hãy nhắn tin cho chúng tôi.</div>
+        </div>
+        <form id="chat-support-form" style="display:flex; border-top:1px solid #eee;">
+            <input type="text" id="chat-support-input" placeholder="Nhập tin nhắn..."
+                   style="flex:1; border:none; padding:8px 10px; font-size:14px; outline:none;">
+            <button type="submit"
+                    style="background:#0d6efd; color:#fff; border:none; padding:0 12px; font-size:16px;">
+                Gửi
+            </button>
+        </form>
+    </div>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery: Dùng CDN cho chắc, khỏi sợ thiếu file ~/Scripts/jquery-3.6.0.min.js -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Sticky navbar (giữ nguyên logic cũ của bạn, nếu muốn)
+        document.addEventListener("DOMContentLoaded", function () {
+            const navbar = document.querySelector("header");
+            if (!navbar) return;
+            let lastScroll = window.scrollY, ticking = false;
+
+            function onScroll() {
+                const current = window.scrollY;
+                if (current < 10 || current < lastScroll) navbar.classList.remove("hide-navbar");
+                else navbar.classList.add("hide-navbar");
+                lastScroll = current;
+            }
+            navbar.classList.add("sticky-navbar");
+            window.addEventListener("scroll", function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+                    ticking = true;
+                }
+            });
+            document.addEventListener("mousemove", e => {
+                if (e.clientY < 80) navbar.classList.remove("hide-navbar");
+            });
+
+            const mainSlider = document.getElementById('mainSlider');
+            if (mainSlider && window.bootstrap) {
+                new bootstrap.Carousel(mainSlider, { interval: 2000, ride: 'carousel', pause: false });
+            }
+        });
+
+        // =============== CHAT USER <-> ADMIN (lấy từ ChatController) ===============
+        $(function () {
+            const chatBtn = document.getElementById('chat-support-btn');
+            const chatBox = document.getElementById('chat-support-box');
+            const closeChat = document.getElementById('close-chat-support');
+            const chatForm = document.getElementById('chat-support-form');
+            const chatInput = document.getElementById('chat-support-input');
+            const chatMessages = document.getElementById('chat-support-messages');
+            if (!chatBtn || !chatBox || !closeChat || !chatForm || !chatInput || !chatMessages) return;
+
+            // URL tới ChatController
+            var chatUrls = {
+                load: '@Url.Action("GetMessages", "Chat")',
+                send: '@Url.Action("SendMessage", "Chat")'
+            };
+
+            function renderMessages(list) {
+                chatMessages.innerHTML = "";
+                list.forEach(function (m) {
+                    var div = document.createElement("div");
+                    div.style.margin = "8px 0";
+                    div.style.textAlign = m.laAdmin ? "left" : "right";
+
+                    var bg = m.laAdmin ? "#f8f9fa" : "#e9ecef";
+                    var who = m.laAdmin ? "Admin" : "Bạn";
+
+                    div.innerHTML =
+                        "<span style='background:" + bg + ";padding:6px 12px;border-radius:16px;display:inline-block;'>" +
+                        "<strong>" + who + ":</strong> " + $("<div>").text(m.noiDung).html() +
+                        "<br><small style='color:#999'>" + m.thoiGian + "</small>" +
+                        "</span>";
+
+                    chatMessages.appendChild(div);
+                });
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function loadMessages() {
+                $.getJSON(chatUrls.load, function (res) {
+                    if (res.ok) {
+                        renderMessages(res.data);
+                    } else if (res.error === "not_login") {
+                        chatMessages.innerHTML =
+                            "<div style='color:#555'>Bạn cần đăng nhập để sử dụng chat hỗ trợ.</div>";
+                    }
+                });
+            }
+
+            chatBtn.addEventListener('click', function () {
+                chatBox.style.display = 'block';
+                chatInput.focus();
+                loadMessages();
+            });
+
+            closeChat.addEventListener('click', function () {
+                chatBox.style.display = 'none';
+            });
+
+            chatForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var msg = chatInput.value.trim();
+                if (!msg) return;
+
+                $.post(chatUrls.send, { message: msg }, function (res) {
+                    if (res.ok) {
+                        chatInput.value = "";
+                        loadMessages();
+                    } else if (res.error === "not_login") {
+                        alert("Bạn cần đăng nhập để chat với admin.");
+                    }
+                });
+            });
+
+            // Tự reload tin nhắn mỗi 5 giây khi hộp chat đang mở
+            setInterval(function () {
+                if (chatBox.style.display === 'block') {
+                    loadMessages();
+                }
+            }, 5000);
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
+

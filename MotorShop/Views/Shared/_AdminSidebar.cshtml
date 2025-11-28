@@ -1,0 +1,70 @@
+﻿@* Views/Shared/_AdminSidebar.cshtml *@
+@{
+    var active = (string)ViewBag.ActiveMenu ?? "";
+}
+
+<div class="bg-dark text-light vh-100 d-flex flex-column" style="min-width: 240px;">
+    <div class="px-3 py-3 border-bottom border-secondary">
+        <h5 class="mb-0">Admin Panel</h5>
+        <small class="text-muted">User Panel</small>
+    </div>
+
+    <ul class="nav nav-pills flex-column mt-3 mb-auto">
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="Dashboard"?"active bg-primary":"")"
+               href="@Url.Action("Dashboard","Admin")">
+                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="DonHang"?"active bg-primary":"")"
+               href="@Url.Action("QuanLyDonHang","Admin")">
+                <i class="bi bi-receipt me-2"></i> Quản lý đơn hàng
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="NguoiDung"?"active bg-primary":"")"
+               href="@Url.Action("QuanLyNguoiDung","Admin")">
+                <i class="bi bi-people me-2"></i> Quản lý người dùng
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="LoaiSanPham"?"active bg-primary":"")"
+               href="@Url.Action("LoaiSanPham","Admin")">
+                <i class="bi bi-layers me-2"></i> Loại sản phẩm
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="@Url.Action("QuanLySanPham", "Admin")"
+               class="nav-link d-flex align-items-center @(active == "SanPham" ? "active bg-primary" : "text-white")">
+                <i class="bi bi-box-seam me-2"></i>
+                <span>Quản lý sản phẩm</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="KhieuNai"?"active bg-primary":"")"
+               href="@Url.Action("QuanLyKhieuNai","Admin")">
+                <i class="bi bi-exclamation-triangle me-2"></i> Quản lý khiếu nại
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center text-light @(active=="TinNhan"?"active bg-primary":"")"
+               href="@Url.Action("TinNhanHoTro","Admin")">
+                <i class="bi bi-chat-dots me-2"></i> Tin nhắn / Hỗ trợ
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.ActiveMenu == "Chat" ? "active" : "")"
+               href="@Url.Action("QuanLyChat", "Admin")">
+                <i class="bi bi-chat-dots me-2"></i>Chat hỗ trợ
+            </a>
+        </li>
+
+    </ul>
+
+    
+</div>

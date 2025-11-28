@@ -1,0 +1,68 @@
+﻿
+
+@model MotorShop.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Thêm người dùng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Thêm người dùng mới</h5>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("ThemNguoiDung", "Admin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.TenDangNhap, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control", required = "required" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Mật khẩu", new { @class = "form-label" })
+                        @Html.Password("MatKhau", null, new { @class = "form-control", required = "required" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.HoTen, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.SoDienThoai, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.VaiTro, new { @class = "form-label" })
+                        @Html.DropDownListFor(m => m.VaiTro,
+                            new SelectList(new[]
+                            {
+                                new { Value = "User", Text = "Khách hàng" },
+                                new { Value = "Admin", Text = "Quản trị" }
+                            }, "Value", "Text"),
+                            "-- Chọn vai trò --",
+                            new { @class = "form-select", required = "required" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Lưu
+                    </button>
+                    <a href="@Url.Action("QuanLyNguoiDung","Admin")" class="btn btn-secondary ms-2">
+                        Quay lại
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

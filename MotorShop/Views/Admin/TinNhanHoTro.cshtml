@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MotorShop.Models.HoTroAdminVM>
+
+@{
+    ViewBag.Title = "Tin nhắn / Hỗ trợ";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Tin nhắn / Hỗ trợ từ khách hàng</h5>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã ĐH</th>
+                    <th>Khách hàng</th>
+                    <th>Email</th>
+                    <th>Nội dung</th>
+                    <th>Trạng thái đơn</th>
+                    <th>Thời gian gửi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.MaDH</td>
+                        <td>@t.TenKhach</td>
+                        <td>@t.Email</td>
+                        <td>@t.GhiChu</td>
+                        <td>@t.TrangThai</td>
+                        <td>@(t.NgayGui?.ToString("dd/MM/yyyy HH:mm"))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

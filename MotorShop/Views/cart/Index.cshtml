@@ -1,0 +1,249 @@
+﻿@model MotorShop.Models.CartVM
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section head{
+    <style>
+        .cart-item-image {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+        }
+    </style>
+}
+
+<nav aria-label="breadcrumb" class="bg-light py-3 mb-4">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+        </ol>
+    </div>
+</nav>
+
+<div class="container py-4">
+
+    @if (TempData["msg"] != null)
+    {
+        <div class="alert alert-info">@TempData["msg"]</div>
+    }
+
+    <h1 class="mb-4">Giỏ hàng của bạn</h1>
+
+    @if (Model == null || Model.Items == null || !Model.Items.Any())
+    {
+        <div class="alert alert-warning">
+            Giỏ hàng đang trống. <a href="@Url.Action("Index","Products")">Tiếp tục mua sắm</a>.
+        </div>
+    }
+    else
+    {
+        <!-- FORM THANH TOÁN -->
+        <form method="post" action="@Url.Action("Checkout", "Cart")">
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <!-- Danh sách sản phẩm -->
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Sản phẩm</th>
+                                            <th scope="col">Giá</th>
+                                            <th scope="col">Số lượng</th>
+                                            <th scope="col">Tổng</th>
+                                            <th scope="col"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.Items)
+                                        {
+                                            var img = string.IsNullOrWhiteSpace(item.HinhAnh)
+                                                ? Url.Content("~/Content/Images/no-image.png")
+                                                : Url.Content("~/Content/Images/" + item.HinhAnh);
+
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="@img"
+                                                             class="cart-item-image me-3 rounded"
+                                                             alt="@item.TenSP" />
+                                                        <div>
+                                                            <div class="fw-semibold">@item.TenSP</div>
+                                                            <small class="text-muted">Mã: @item.MaSP</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    @string.Format("{0:N0} VND", item.DonGia)
+                                                </td>
+                                                <td>
+                                                    <input type="number"
+                                                           class="form-control quantity-input"
+                                                           value="@item.SoLuong"
+                                                           readonly />
+                                                </td>
+                                                <td>
+                                                    @string.Format("{0:N0} VND", item.DonGia * item.SoLuong)
+                                                </td>
+                                                <td class="text-end">
+                                                    <a href="@Url.Action("Remove", "Cart", new { id = item.MaSP })"
+                                                       class="btn btn-sm btn-outline-danger">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="@Url.Action("Index","Products")" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-1"></i> Tiếp tục mua sắm
+                                </a>
+                                <a href="@Url.Action("Clear","Cart")" class="btn btn-outline-danger"
+                                   onclick="return confirm('Xoá toàn bộ giỏ hàng?');">
+                                    Xoá giỏ hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin cá nhân -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Thông tin cá nhân</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">
+                                    Họ và tên <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="customerName"
+                                       name="CustomerName"
+                                       placeholder="Nhập họ và tên của bạn"
+                                       required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerPhone" class="form-label">
+                                    Số điện thoại <span class="text-danger">*</span>
+                                </label>
+                                <input type="tel"
+                                       class="form-control"
+                                       id="customerPhone"
+                                       name="CustomerPhone"
+                                       placeholder="Nhập số điện thoại"
+                                       required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerAddress" class="form-label">
+                                    Địa chỉ <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="customerAddress"
+                                       name="CustomerAddress"
+                                       placeholder="Nhập địa chỉ nhận hàng"
+                                       required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="orderNotes" class="form-label">Ghi chú đơn hàng (Tùy chọn)</label>
+                                <textarea class="form-control"
+                                          id="orderNotes"
+                                          name="OrderNotes"
+                                          rows="3"
+                                          placeholder="Ghi chú thêm về đơn hàng của bạn"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tổng kết & Thanh toán -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Tổng đơn hàng</h5>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tạm tính:</span>
+                                <span>@string.Format("{0:N0} VND", Model.TongTien)</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Giảm giá:</span>
+                                <span class="text-danger">0 VND</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Phí vận chuyển:</span>
+                                <span>0 VND</span>
+                            </div>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Tổng cộng:</span>
+                                <span>@string.Format("{0:N0} VND", Model.TongTien)</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mt-3" id="process-checkout-btn">
+                                Hoàn tất thanh toán
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Phương thức thanh toán</h5>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="PaymentMethod"
+                                       id="cod"
+                                       value="COD"
+                                       checked />
+                                <label class="form-check-label" for="cod">
+                                    Thanh toán khi nhận hàng (COD)
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="PaymentMethod"
+                                       id="bank"
+                                       value="Bank" />
+                                <label class="form-check-label" for="bank">
+                                    Chuyển khoản ngân hàng
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="PaymentMethod"
+                                       id="momo"
+                                       value="Momo" />
+                                <label class="form-check-label" for="momo">
+                                    Ví điện tử Momo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+</div>

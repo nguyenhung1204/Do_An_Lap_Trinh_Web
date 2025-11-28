@@ -1,0 +1,169 @@
+﻿@model MotorShop.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var orders = ViewBag.Orders as IEnumerable<MotorShop.Models.DonHang>;
+
+    int soDon = ViewBag.SoDon ?? 0;
+    int soDonHoanThanh = ViewBag.SoDonHoanThanh ?? 0;
+    int soDonDangGiao = ViewBag.SoDonDangGiao ?? 0;
+    int soDonBiHuy = ViewBag.SoDonBiHuy ?? 0;
+    decimal tongTienDaMua = ViewBag.TongTienDaMua ?? 0M;
+    var donGanNhat = ViewBag.DonGanNhat as MotorShop.Models.DonHang;
+}
+
+<div class="container py-4">
+    <h3 class="mb-4">👤 Thông tin tài khoản</h3>
+
+    @if (TempData["ProfileUpdated"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ProfileUpdated"]
+        </div>
+    }
+
+    <div class="row">
+        <!-- THÔNG TIN PROFILE -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-primary text-white">
+                    Thông tin cá nhân
+                </div>
+                <div class="card-body">
+                    <p><strong>Họ tên:</strong> @Model.HoTen</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Số điện thoại:</strong> @Model.SoDienThoai</p>
+                    <p><strong>Địa chỉ:</strong> @Model.DiaChi</p>
+
+                    <a href="@Url.Action("EditProfile", "Account")"
+                       class="btn btn-sm btn-outline-primary">
+                        Cập nhật thông tin
+                    </a>
+                </div>
+            </div>
+
+            <!-- CHI TIẾT HOẠT ĐỘNG -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    📊 Hoạt động mua hàng
+                </div>
+                <div class="card-body">
+                    <p><strong>Tổng số đơn:</strong> @soDon</p>
+                    <p><strong>Hoàn thành:</strong> @soDonHoanThanh</p>
+                    <p><strong>Đang giao:</strong> @soDonDangGiao</p>
+                    <p><strong>Đã hủy:</strong> @soDonBiHuy</p>
+                    <p><strong>Tổng tiền đã mua:</strong> @string.Format("{0:N0} VND", tongTienDaMua)</p>
+
+                    @if (donGanNhat != null)
+                    {
+                        <hr />
+                        <p class="mb-1"><strong>Đơn gần nhất:</strong> #@donGanNhat.MaDH</p>
+                        <p class="mb-1">
+                            <strong>Ngày đặt:</strong>
+                            @donGanNhat.NgayDat.ToString()
+                        </p>
+                        <p class="mb-0">
+                            <strong>Trạng thái:</strong> @donGanNhat.TrangThai
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- DANH SÁCH ĐƠN HÀNG ĐÃ MUA -->
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <span>🧾 Đơn hàng của bạn</span>
+                </div>
+                <div class="card-body p-0">
+                    @if (orders == null || !orders.Any())
+                    {
+                        <div class="p-3">
+                            <em>Bạn chưa có đơn hàng nào.</em>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Mã ĐH</th>
+                                        <th>Ngày đặt</th>
+                                        <th class="text-end">Tổng tiền</th>
+                                        <th>Trạng thái</th>
+                                        <th class="text-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var dh in orders)
+                                    {
+                                        <tr>
+                                            <td>@dh.MaDH</td>
+                                            <td>@dh.NgayDat.ToString()</td>
+                                            <td class="text-end">
+                                                @string.Format("{0:N0} VND", dh.TongTien ?? 0)
+                                            </td>
+                                            <td>
+                                                @{
+                                                    var badgeClass = "bg-secondary";
+                                                    if (dh.TrangThai == "Chờ xử lý")
+                                                    {
+                                                        badgeClass = "bg-warning text-dark";
+                                                    }
+                                                    else if (dh.TrangThai == "Đang giao")
+                                                    {
+                                                        badgeClass = "bg-info text-dark";
+                                                    }
+                                                    else if (dh.TrangThai == "Hoàn thành")
+                                                    {
+                                                        badgeClass = "bg-success";
+                                                    }
+                                                    else if (dh.TrangThai == "Đã hủy")
+                                                    {
+                                                        badgeClass = "bg-danger";
+                                                    }
+                                                }
+                                                <span class="badge @badgeClass">
+                                                    @dh.TrangThai
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                @if (dh.TrangThai == "Đang giao" || dh.TrangThai == "Chờ xử lý")
+                                                {
+                                                    using (Html.BeginForm(
+                                                        "XacNhanDaNhanHang",
+                                                        "Account",
+                                                        new { id = dh.MaDH },
+                                                        FormMethod.Post,
+                                                        new
+                                                        {
+                                                            @class = "d-inline",
+                                                            onsubmit = "return confirm('Bạn chắc chắn đã nhận đủ hàng cho đơn này?');"
+                                                        }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-sm btn-success me-1">
+                                                            ✅ Đã nhận hàng
+                                                        </button>
+                                                    }
+                                                }
+
+                                                <a href="@Url.Action("ChiTietDonHang", "Account", new { id = dh.MaDH })"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    Xem chi tiết
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

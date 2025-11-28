@@ -1,0 +1,414 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|c:\\thweb\\do_an_lap_trinh_web\\motorshop\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\models\\ql_motor.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:models\\ql_motor.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\chitietdonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\chitietdonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\account\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\account\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\quanlychat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\quanlychat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\chatvoikhach.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\chatvoikhach.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\shared\\_adminsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\shared\\_adminsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\loaisanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\loaisanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\models\\adminchatuservm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:models\\adminchatuservm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\quanlydonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\quanlydonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\tinnhanhotro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\tinnhanhotro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\models\\admindashboardvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:models\\admindashboardvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\themnguoidung.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\themnguoidung.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\views\\admin\\quanlysanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69863F85-668D-4F08-B1A5-46EDC84E6B63}|MotorShop.csproj|solutionrelative:views\\admin\\quanlysanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 247,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ChatVoiKhach.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ChatVoiKhach.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ChatVoiKhach.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ChatVoiKhach.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ChatVoiKhach.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAowE0AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:50:48.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAcwIgAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:11:37.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Views\\account\\Profile.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\account\\Profile.cshtml",
+              "RelativeToolTip": "Views\\account\\Profile.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAJcAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T08:31:00.95Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ChiTietDonHang.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ChiTietDonHang.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ChiTietDonHang.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ChiTietDonHang.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ChiTietDonHang.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:38:51.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Ql_motor.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\Ql_motor.edmx",
+              "RelativeDocumentMoniker": "Models\\Ql_motor.edmx",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\MotorShop\\Models\\Ql_motor.edmx [Diagram1]",
+              "RelativeToolTip": "..\\..\\..\\Users\\Lenovo\\Desktop\\MotorShop\\Models\\Ql_motor.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-11-28T05:05:51.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAANMBAAAAAAAAAAAAwOMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:11:37.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EditProfile.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\account\\EditProfile.cshtml",
+              "RelativeDocumentMoniker": "Views\\account\\EditProfile.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\account\\EditProfile.cshtml",
+              "RelativeToolTip": "Views\\account\\EditProfile.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAA8AAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T08:50:39.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "QuanLyChat.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLyChat.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\QuanLyChat.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLyChat.cshtml",
+              "RelativeToolTip": "Views\\Admin\\QuanLyChat.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAABIAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:13:02.26Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ChatController.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "Controllers\\ChatController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAEIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:05:09.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BaseController.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "Controllers\\BaseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T08:39:18.467Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CartController.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Controllers\\CartController.cs",
+              "RelativeToolTip": "Controllers\\CartController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T08:03:02.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_AdminSidebar.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_AdminSidebar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_AdminSidebar.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_AdminSidebar.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_AdminSidebar.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAAADsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:13:59.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T08:22:06.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAADcAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:42:18.576Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "TinNhanHoTro.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\TinNhanHoTro.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\TinNhanHoTro.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\TinNhanHoTro.cshtml",
+              "RelativeToolTip": "Views\\Admin\\TinNhanHoTro.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:55:44.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "QuanLyDonHang.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLyDonHang.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\QuanLyDonHang.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLyDonHang.cshtml",
+              "RelativeToolTip": "Views\\Admin\\QuanLyDonHang.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T07:55:43.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoaiSanPham.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\LoaiSanPham.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\LoaiSanPham.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\LoaiSanPham.cshtml",
+              "RelativeToolTip": "Views\\Admin\\LoaiSanPham.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T08:01:58.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AdminChatUserVM.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\AdminChatUserVM.cs",
+              "RelativeDocumentMoniker": "Models\\AdminChatUserVM.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\AdminChatUserVM.cs",
+              "RelativeToolTip": "Models\\AdminChatUserVM.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA7wBUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:48:31.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:38:52.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ChatMessage.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\ChatMessage.cs",
+              "RelativeDocumentMoniker": "Models\\ChatMessage.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\ChatMessage.cs",
+              "RelativeToolTip": "Models\\ChatMessage.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAqwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:24:34.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AdminDashboardVM.cs",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\AdminDashboardVM.cs",
+              "RelativeDocumentMoniker": "Models\\AdminDashboardVM.cs",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Models\\AdminDashboardVM.cs",
+              "RelativeToolTip": "Models\\AdminDashboardVM.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAIwF4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T05:11:45.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHQBAAAAAAAAAAAIwH4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:02:23.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ThemNguoiDung.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ThemNguoiDung.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ThemNguoiDung.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\ThemNguoiDung.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ThemNguoiDung.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:01:16.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "QuanLySanPham.cshtml",
+              "DocumentMoniker": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLySanPham.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\QuanLySanPham.cshtml",
+              "ToolTip": "C:\\THWeb\\Do_An_Lap_Trinh_Web\\MotorShop\\Views\\Admin\\QuanLySanPham.cshtml",
+              "RelativeToolTip": "Views\\Admin\\QuanLySanPham.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-28T05:01:15.765Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 437,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
